@@ -1,0 +1,816 @@
+/* CSS Reset & Variable Definitions */
+:root {
+    --bg-dark: #0a0b14;
+    --bg-card: rgba(22, 25, 49, 0.55);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(0, 242, 254, 0.4);
+    
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    
+    /* Neon gradients & Accent colors */
+    --accent-teal: #00f2fe;
+    --accent-blue: #4facfe;
+    --accent-purple: #9b51e0;
+    --accent-pink: #ff007f;
+    --color-success: #2ecc71;
+    --color-error: #ff4757;
+    
+    /* Ring colors - high vibrancy gradients */
+    --ring-1: linear-gradient(135deg, #ff9ff3, #f368e0);
+    --ring-2: linear-gradient(135deg, #ffecd2, #fcb69f);
+    --ring-3: linear-gradient(135deg, #feca57, #ff9f43);
+    --ring-4: linear-gradient(135deg, #00d2d3, #01a3a4);
+    --ring-5: linear-gradient(135deg, #4facfe, #00f2fe);
+    --ring-6: linear-gradient(135deg, #a8ff78, #78ffd6);
+    --ring-7: linear-gradient(135deg, #b983ff, #8052ec);
+    --ring-8: linear-gradient(135deg, #ff4e50, #f9d423);
+    
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    --transition-bounce: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Glowing Orbs */
+.bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.glow-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-purple) 0%, transparent 70%);
+    top: -100px;
+    left: -100px;
+}
+
+.glow-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--accent-teal) 0%, transparent 70%);
+    bottom: -50px;
+    right: -50px;
+}
+
+/* App Wrapper Layout */
+.app-container {
+    width: 100%;
+    max-width: 1280px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 90vh;
+}
+
+/* Header Styling */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+}
+
+.title-section h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.title-section .subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.header-controls {
+    display: flex;
+    gap: 12px;
+}
+
+/* Base Card Styles */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Main Grid Layout */
+.game-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.sidebar-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-panel h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+    border-left: 3px solid var(--accent-teal);
+    padding-left: 8px;
+}
+
+/* Settings & Input Styling */
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control-group label, .speed-control label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.control-group label span, .speed-control label span {
+    color: var(--accent-teal);
+    font-weight: 700;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+    transition: background var(--transition-fast);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+}
+
+/* Stats Styling */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stats-grid .stat-box:nth-child(3) {
+    grid-column: span 2;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+#stat-timer {
+    color: var(--accent-teal);
+}
+
+/* Buttons Styling */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+    width: 100%;
+}
+
+.btn-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+    color: #05050a;
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 242, 254, 0.35);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+    color: var(--text-main);
+    box-shadow: 0 4px 15px rgba(155, 81, 224, 0.2);
+}
+
+.btn-accent:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(155, 81, 224, 0.4);
+}
+
+.btn-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.icon-button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.icon-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--border-hover);
+}
+
+.icon-button .icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Actions Card Row spacing */
+.actions-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Solver Controls */
+.solver-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.solver-info-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.solver-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.speed-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Game Board Design */
+.board-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.game-board {
+    flex-grow: 1;
+    background: rgba(14, 16, 32, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-end;
+    padding: 60px 20px 40px;
+    position: relative;
+    box-shadow: inset 0 4px 30px rgba(0, 0, 0, 0.5);
+    min-height: 480px;
+    user-select: none;
+}
+
+/* Rod Styling */
+.rod-container {
+    width: 240px;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.rod-clickable-area {
+    position: absolute;
+    width: 100%;
+    height: 110%;
+    top: -5%;
+    left: 0;
+    z-index: 5;
+    border-radius: 16px;
+}
+
+.rod-shaft {
+    width: 14px;
+    height: 320px;
+    background: linear-gradient(90deg, #30335c 0%, #484b7c 50%, #20223e 100%);
+    border-radius: 7px 7px 0 0;
+    position: absolute;
+    bottom: 30px;
+    transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.rod-base {
+    width: 160px;
+    height: 30px;
+    background: linear-gradient(180deg, #282b52, #181935);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    letter-spacing: 1px;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+}
+
+/* Rod Interactive States */
+.rod-container:hover .rod-base {
+    border-top-color: rgba(0, 242, 254, 0.3);
+    color: var(--text-main);
+}
+
+.rod-container:hover .rod-shaft {
+    background: linear-gradient(90deg, #42467d 0%, #6166ab 50%, #292a4e 100%);
+}
+
+.rod-container.selected .rod-shaft {
+    background: linear-gradient(90deg, var(--accent-teal) 0%, #ffffff 50%, var(--accent-blue) 100%);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+}
+
+.rod-container.selected .rod-base {
+    border-top-color: var(--accent-teal);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+    color: var(--accent-teal);
+}
+
+.rod-container.drag-over .rod-shaft {
+    background: linear-gradient(90deg, var(--color-success) 0%, #ffffff 50%, var(--color-success) 100%);
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.6);
+}
+
+.rod-container.drag-over-invalid .rod-shaft {
+    background: linear-gradient(90deg, var(--color-error) 0%, #ffffff 50%, var(--color-error) 100%);
+    box-shadow: 0 0 20px rgba(255, 71, 87, 0.6);
+}
+
+/* Ring Stack container */
+.ring-stack {
+    width: 100%;
+    height: 320px;
+    position: absolute;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column-reverse; /* Bottom items rendered first */
+    align-items: center;
+    z-index: 10;
+    pointer-events: none; /* Let clicks pass to the clickable area of rod */
+}
+
+/* Ring Styling */
+.ring {
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.7);
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    pointer-events: auto; /* Active elements within stack */
+    cursor: grab;
+    transition: transform var(--transition-fast), filter var(--transition-fast), top var(--transition-smooth), left var(--transition-smooth);
+    user-select: none;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ring:hover {
+    filter: brightness(1.15);
+    transform: scaleY(1.05);
+}
+
+.ring:active {
+    cursor: grabbing;
+}
+
+.ring.dragging {
+    opacity: 0.5;
+    transform: scale(1.05);
+    cursor: grabbing;
+}
+
+.ring.draggable-top {
+    /* Visual indicator of topmost ring */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Specific Ring Sizes (Dynamic Width via Inline Style or CSS sizes) */
+.ring-size-1 { background: var(--ring-1); width: 60px; }
+.ring-size-2 { background: var(--ring-2); width: 85px; }
+.ring-size-3 { background: var(--ring-3); width: 110px; }
+.ring-size-4 { background: var(--ring-4); width: 135px; }
+.ring-size-5 { background: var(--ring-5); width: 160px; }
+.ring-size-6 { background: var(--ring-6); width: 185px; }
+.ring-size-7 { background: var(--ring-7); width: 210px; }
+.ring-size-8 { background: var(--ring-8); width: 235px; }
+
+/* Ring Animation Effects */
+.ring.shake {
+    animation: shakeAnim 0.4s ease-in-out;
+}
+
+@keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+}
+
+/* Instructions Hint */
+.instructions-hint {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-align: center;
+}
+
+.instructions-hint p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* Modal Styling */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(5, 6, 15, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 1;
+    transition: opacity var(--transition-fast) ease;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 480px;
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(18, 20, 39, 0.9);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 40px rgba(0, 242, 254, 0.15);
+}
+
+.modal-content h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.scale-up {
+    animation: scaleUpAnim 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes scaleUpAnim {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Victory Modal details */
+.victory-header .crown-icon {
+    font-size: 3rem;
+    margin-bottom: 8px;
+    animation: bounceCrown 2s infinite ease-in-out;
+}
+
+@keyframes bounceCrown {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.victory-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.modal-stat {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.modal-stat .label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.modal-stat .value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.victory-stats .modal-stat:nth-child(4) .value {
+    color: var(--color-success);
+}
+
+/* Help Modal details */
+.help-body {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.help-body ol {
+    padding-left: 20px;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.help-body ol li strong {
+    color: var(--accent-teal);
+}
+
+.help-formula {
+    background: rgba(0, 242, 254, 0.05);
+    border: 1px solid rgba(0, 242, 254, 0.15);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    text-align: center;
+}
+
+.help-formula p strong {
+    color: var(--accent-teal);
+    font-size: 1rem;
+}
+
+/* Confetti Canvas */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99;
+}
+
+/* Hidden Utility */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive Styles */
+@media (max-width: 960px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .sidebar-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+    
+    .stats-card {
+        grid-column: span 1;
+    }
+    
+    .actions-card, .solver-card {
+        grid-column: span 1;
+    }
+    
+    .settings-card {
+        grid-column: span 2;
+    }
+
+    .game-board {
+        min-height: 420px;
+        padding-top: 50px;
+    }
+    
+    .rod-container {
+        width: 180px;
+        height: 320px;
+    }
+    
+    .rod-shaft {
+        height: 260px;
+    }
+    
+    .ring-stack {
+        height: 260px;
+    }
+
+    /* Scaling rings down proportionally on tablet */
+    .ring-size-1 { width: 50px; }
+    .ring-size-2 { width: 70px; }
+    .ring-size-3 { width: 90px; }
+    .ring-size-4 { width: 110px; }
+    .ring-size-5 { width: 130px; }
+    .ring-size-6 { width: 150px; }
+    .ring-size-7 { width: 170px; }
+    .ring-size-8 { width: 190px; }
+}
+
+@media (max-width: 600px) {
+    .app-container {
+        padding: 12px;
+        gap: 16px;
+    }
+    
+    .title-section h1 {
+        font-size: 1.6rem;
+    }
+    
+    .sidebar-panel {
+        grid-template-columns: 1fr;
+    }
+    
+    .settings-card, .stats-card, .actions-card, .solver-card {
+        grid-column: span 1;
+    }
+    
+    .game-board {
+        min-height: 320px;
+        padding: 30px 5px 15px;
+        gap: 5px;
+    }
+    
+    .rod-container {
+        width: 110px;
+        height: 240px;
+    }
+    
+    .rod-shaft {
+        height: 180px;
+        width: 8px;
+    }
+    
+    .ring-stack {
+        height: 180px;
+    }
+    
+    .rod-base {
+        width: 95px;
+        height: 24px;
+        font-size: 0.75rem;
+    }
+    
+    .ring {
+        height: 20px;
+        border-radius: 4px;
+        font-size: 0.65rem;
+    }
+
+    /* Scaling rings down further for mobile */
+    .ring-size-1 { width: 35px; }
+    .ring-size-2 { width: 45px; }
+    .ring-size-3 { width: 55px; }
+    .ring-size-4 { width: 65px; }
+    .ring-size-5 { width: 75px; }
+    .ring-size-6 { width: 85px; }
+    .ring-size-7 { width: 95px; }
+    .ring-size-8 { width: 105px; }
+}
