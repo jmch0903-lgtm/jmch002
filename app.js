@@ -21,38 +21,40 @@ let state = {
     bestScores: {}      // { ringCount: { moves, time } }
 };
 
-// DOM Cache
+// DOM Cache - Using lazy getters to ensure they are queried only when needed (after DOM is parsed)
 const dom = {
-    ringCountSlider: document.getElementById('ring-count'),
-    ringCountVal: document.getElementById('ring-count-val'),
-    statMoves: document.getElementById('stat-moves'),
-    statOptimalMoves: document.getElementById('stat-optimal-moves'),
-    statTimer: document.getElementById('stat-timer'),
-    btnRestart: document.getElementById('btn-restart'),
-    btnUndo: document.getElementById('btn-undo'),
-    btnRedo: document.getElementById('btn-redo'),
-    btnSolveToggle: document.getElementById('btn-solve-toggle'),
-    solveText: document.getElementById('solve-text'),
-    solveSpeedSlider: document.getElementById('solve-speed'),
-    solveSpeedVal: document.getElementById('solve-speed-val'),
-    btnSound: document.getElementById('btn-sound'),
-    iconSoundOn: document.querySelector('.icon-sound-on'),
-    iconSoundOff: document.querySelector('.icon-sound-off'),
-    btnHelp: document.getElementById('btn-help'),
-    btnHelpClose: document.getElementById('btn-help-close'),
-    helpModal: document.getElementById('help-modal'),
-    victoryModal: document.getElementById('victory-modal'),
-    modalMoves: document.getElementById('modal-moves'),
-    modalOptimal: document.getElementById('modal-optimal'),
-    modalTime: document.getElementById('modal-time'),
-    modalEfficiency: document.getElementById('modal-efficiency'),
-    btnModalRestart: document.getElementById('btn-modal-restart'),
-    rods: [
-        document.getElementById('rod-0'),
-        document.getElementById('rod-1'),
-        document.getElementById('rod-2')
-    ],
-    confettiCanvas: document.getElementById('confetti-canvas'),
+    get ringCountSlider() { return document.getElementById('ring-count'); },
+    get ringCountVal() { return document.getElementById('ring-count-val'); },
+    get statMoves() { return document.getElementById('stat-moves'); },
+    get statOptimalMoves() { return document.getElementById('stat-optimal-moves'); },
+    get statTimer() { return document.getElementById('stat-timer'); },
+    get btnRestart() { return document.getElementById('btn-restart'); },
+    get btnUndo() { return document.getElementById('btn-undo'); },
+    get btnRedo() { return document.getElementById('btn-redo'); },
+    get btnSolveToggle() { return document.getElementById('btn-solve-toggle'); },
+    get solveText() { return document.getElementById('solve-text'); },
+    get solveSpeedSlider() { return document.getElementById('solve-speed'); },
+    get solveSpeedVal() { return document.getElementById('solve-speed-val'); },
+    get btnSound() { return document.getElementById('btn-sound'); },
+    get iconSoundOn() { return document.querySelector('.icon-sound-on'); },
+    get iconSoundOff() { return document.querySelector('.icon-sound-off'); },
+    get btnHelp() { return document.getElementById('btn-help'); },
+    get btnHelpClose() { return document.getElementById('btn-help-close'); },
+    get helpModal() { return document.getElementById('help-modal'); },
+    get victoryModal() { return document.getElementById('victory-modal'); },
+    get modalMoves() { return document.getElementById('modal-moves'); },
+    get modalOptimal() { return document.getElementById('modal-optimal'); },
+    get modalTime() { return document.getElementById('modal-time'); },
+    get modalEfficiency() { return document.getElementById('modal-efficiency'); },
+    get btnModalRestart() { return document.getElementById('btn-modal-restart'); },
+    get rods() {
+        return [
+            document.getElementById('rod-0'),
+            document.getElementById('rod-1'),
+            document.getElementById('rod-2')
+        ];
+    },
+    get confettiCanvas() { return document.getElementById('confetti-canvas'); }
 };
 
 // Web Audio API Setup
@@ -125,7 +127,7 @@ const sound = {
 
 // Canvas Confetti System
 const confetti = {
-    ctx: dom.confettiCanvas.getContext('2d'),
+    get ctx() { return dom.confettiCanvas.getContext('2d'); },
     particles: [],
     active: false,
     
@@ -569,10 +571,9 @@ function setupDragAndDrop() {
 
 // Click-to-move bindings for rods
 function setupClickToMove() {
-    state.rods.forEach((rodContainer, rodIndex) => {
-        // Clicks can hit the rod-clickable-area
-        const clickableArea = rodContainer.querySelector('.rod-clickable-area');
-        clickableArea.addEventListener('click', (e) => {
+    state.rods.forEach((_, rodIndex) => {
+        const rodContainer = dom.rods[rodIndex];
+        rodContainer.addEventListener('click', (e) => {
             initAudio();
             if (state.isSolving) return;
             
